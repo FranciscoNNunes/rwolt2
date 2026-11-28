@@ -24,5 +24,16 @@ public class LevelMenu : MonoBehaviour
         string levelName = "Level " + levelId;
         SceneManager.LoadScene(levelName);
     }
+    public void ConcluirFaseAtual(int proximoNivelId)
+    {
+        int nivelDesbloquadoAtual = PlayerPrefs.GetInt("UnlockedLevel", 1);
 
+        if(proximoNivelId > nivelDesbloquadoAtual)
+        {
+            PlayerPrefs.SetInt("UnlockedLevel", proximoNivelId);
+            PlayerPrefs.Save();
+        }
+
+        SceneManager.LoadScene("MenuLevel");
+    }
 }

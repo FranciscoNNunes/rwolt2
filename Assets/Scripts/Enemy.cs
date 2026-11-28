@@ -10,6 +10,7 @@ public class Enemy : MonoBehaviour
     public bool inimigoVoador = true;
     public float velocidadeDoInimigo = 3f;
     public float distanciaDaVisao = 5f;
+    public float distanciaDeAtaque = 1.5f;
 
     public float vidaMaximaDoInimigo;
 
@@ -24,6 +25,10 @@ public class Enemy : MonoBehaviour
     private Animator anim;
 
     private SpriteRenderer spriteRenderer;
+    [SerializeField] private bool eMago = false;
+
+    private float tempoUltimoAtaque;
+    public float cooldownAtaque = 1.5f;
     void Start()
     {
         vidaAtualDoInimigo = vidaMaximaDoInimigo;
@@ -43,46 +48,83 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(persegueJogador && player != null)
+        if(!persegueJogador || player == null)
         {
-            float distancia = Vector2.Distance(transform.position, player.transform.position);
-
-            if(distancia <= distanciaDaVisao)
+            DefinirAnimacaoAndar(false);
+            return;
+        }
+            float distanciaX = Mathf.Abs(player.transform.position.x - transform.position.x);
+            
+            VisitarPlayer();
+            if(distanciaX <= distanciaDeAtaque)
             {
-                SeguirJogador();
+               DefinirAnimacaoAndar(false);
+               TentarAtacar();
+            }
+            else if (distanciaX <= distanciaDaVisao)
+            {
+                SeguirJogadorHorizontal();
             }
             else
             {
                 DefinirAnimacaoAndar(false);
             }
-        }
-        else
-        {
-            DefinirAnimacaoAndar(false);
-        }
     }
-    private void SeguirJogador()
+    private void SeguirJogadorHorizontal()
     {
         DefinirAnimacaoAndar(true);
 
-        Vector3 posicaoAntiga = transform.position;
+        float novoX = Mathf.MoveTowards(transform.position.x, player.transform.position.x, velocidadeDoInimigo * Time.deltaTime);
 
-        transform.position = Vector3.MoveTowards(transform.position, player.transform.position, velocidadeDoInimigo * Time.deltaTime);
+        float alturaY = transform.position.y;
         if(inimigoVoador)
         {
-            transform.position += new Vector3(0, Mathf.Sin(Time.time * 5f) * 0.02f, 0);
+            alturaY += Mathf.Sin(Time.time * 5f) * 0.01f;
         }
+        transform.position = new Vector3(novoX, alturaY, transform.position.z);
+    }
+    private void VisitarPlayer()
+    {
         if(spriteRenderer != null && player != null)
         {
-        if(player.transform.position.x > transform.position.x)
+            if(player.transform.position.x > transform.position.x)
+            {
+                spriteRenderer.flipX = false;
+            }
+            else if (player.transform.position.x < transform.position.x)
+            {
+                spriteRenderer.flipX = true; 
+            }
+        }
+    }
+    private void TentarAtacar()
+    {
+        if(Time.time >= tempoUltimoAtaque + cooldownAtaque)
         {
-            spriteRenderer.flipX = false;
+            tempoUltimoAtaque = Time.time;
+
+            DefinirAnimacaoAndar(false);
+
+            if(anim != null && TemParametro("Attack"))
+            {
+                anim.SetTrigger("Attack");
+            }
+            if(player != null)
+            {
+            player.KBCount = player.KBTime;
+
+            if(player.transform.position.x <= transform.position.x)
+            {
+            player.isKnockRight = true;
+            }
+            else
+            {
+            player.isKnockRight = false;
+            }
+            player.TakeDamage(danoParaDar);
+            }
         }
-        else if (player.transform.position.x < transform.position.x)
-        {
-            spriteRenderer.flipX = true;
-        }
-        }
+        
     }
     private void DefinirAnimacaoAndar(bool andando)
     {
@@ -102,39 +144,16 @@ public class Enemy : MonoBehaviour
         }
         return false;
     }
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-    if (collision.gameObject.CompareTag("Player"))
-    {
-        playerLogic playerScript = collision.gameObject.GetComponent<playerLogic>();
-        if(playerScript != null)
-        {
-        if(anim != null)
-        
-        anim.SetTrigger("Attack");
-            
-        player.KBCount = player.KBTime;
-
-        if(collision.transform.position.x <= transform.position.x)
-        {
-            player.isKnockRight = true;
-        }
-        else
-        {
-            player.isKnockRight = false;
-        }
-        playerScript.TakeDamage(danoParaDar);
-        }
-    }
-}
     public void MachucarInimigo(int danoParaReceber)
     {
         vidaAtualDoInimigo -= danoParaReceber;
 
         if(vidaAtualDoInimigo <= 0)
         {
-            if(anim != null) anim.SetTrigger("Death");
-
+            if(eMago && anim != null && TemParametro("Death"))
+            {
+                anim.SetTrigger("Death");
+            }
             enabled = false;
             Collider2D col = GetComponent<Collider2D>();
             if(col != null) col.enabled = false;
@@ -150,7 +169,10 @@ public class Enemy : MonoBehaviour
         }
         else
         {
-            if(anim != null) anim.SetTrigger("Hit");
+            if(anim != null && TemParametro("Hit"))
+            {
+                anim.SetTrigger("Hit");
+            }
         }
     }
 }
