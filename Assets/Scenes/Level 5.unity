@@ -994,6 +994,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1449411981812317907, guid: 89b8ac4278e6eb148b111390ea95071f, type: 3}
+      propertyPath: m_UsedByEffector
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3970103493028660738, guid: 89b8ac4278e6eb148b111390ea95071f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3970103493028660738, guid: 89b8ac4278e6eb148b111390ea95071f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 85
@@ -1054,7 +1062,8 @@ PrefabInstance:
       propertyPath: pointB
       value: 
       objectReference: {fileID: 1335097347}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5760715333786286192, guid: 89b8ac4278e6eb148b111390ea95071f, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1536,7 +1545,7 @@ GameObject:
   - component: {fileID: 980678575}
   - component: {fileID: 980678574}
   - component: {fileID: 980678576}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6821,26 +6830,6 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 2129594854}
-    - target: {fileID: 3453054222209036276, guid: 5b448365cac422a45869c62ef99e22ca, type: 3}
-      propertyPath: persegueJogador
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3453054222209036276, guid: 5b448365cac422a45869c62ef99e22ca, type: 3}
-      propertyPath: distanciaDaVisao
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6789126350552909647, guid: 5b448365cac422a45869c62ef99e22ca, type: 3}
-      propertyPath: m_Size.x
-      value: 1.4
-      objectReference: {fileID: 0}
-    - target: {fileID: 6789126350552909647, guid: 5b448365cac422a45869c62ef99e22ca, type: 3}
-      propertyPath: m_Size.y
-      value: 0.9
-      objectReference: {fileID: 0}
-    - target: {fileID: 6789126350552909647, guid: 5b448365cac422a45869c62ef99e22ca, type: 3}
-      propertyPath: m_Offset.y
-      value: 0.04900658
-      objectReference: {fileID: 0}
     - target: {fileID: 6807774388518711053, guid: 5b448365cac422a45869c62ef99e22ca, type: 3}
       propertyPath: m_LocalPosition.x
       value: 37.9
@@ -7320,7 +7309,7 @@ GameObject:
   - component: {fileID: 2118819346}
   - component: {fileID: 2118819345}
   - component: {fileID: 2118819347}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7569,37 +7558,9 @@ PrefabInstance:
       value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3237397771778202848, guid: e19c09a0d0a47d341b48795c4e20ab05, type: 3}
-      propertyPath: eMago
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3237397771778202848, guid: e19c09a0d0a47d341b48795c4e20ab05, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 2129594854}
-    - target: {fileID: 3237397771778202848, guid: e19c09a0d0a47d341b48795c4e20ab05, type: 3}
-      propertyPath: inimigoVoador
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3237397771778202848, guid: e19c09a0d0a47d341b48795c4e20ab05, type: 3}
-      propertyPath: cooldownAtaque
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3237397771778202848, guid: e19c09a0d0a47d341b48795c4e20ab05, type: 3}
-      propertyPath: persegueJogador
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3237397771778202848, guid: e19c09a0d0a47d341b48795c4e20ab05, type: 3}
-      propertyPath: chanceParaDropar
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 3237397771778202848, guid: e19c09a0d0a47d341b48795c4e20ab05, type: 3}
-      propertyPath: distanciaDaVisao
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3237397771778202848, guid: e19c09a0d0a47d341b48795c4e20ab05, type: 3}
-      propertyPath: distanciaDeAtaque
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 3898792159335340195, guid: e19c09a0d0a47d341b48795c4e20ab05, type: 3}
       propertyPath: m_Name
       value: Mago
@@ -7642,18 +7603,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4889337875782021632, guid: e19c09a0d0a47d341b48795c4e20ab05, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5592413964403323367, guid: e19c09a0d0a47d341b48795c4e20ab05, type: 3}
-      propertyPath: m_Size.x
-      value: 2.2627945
-      objectReference: {fileID: 0}
-    - target: {fileID: 5592413964403323367, guid: e19c09a0d0a47d341b48795c4e20ab05, type: 3}
-      propertyPath: m_Offset.x
-      value: -0.013523102
-      objectReference: {fileID: 0}
-    - target: {fileID: 5592413964403323367, guid: e19c09a0d0a47d341b48795c4e20ab05, type: 3}
-      propertyPath: m_IsTrigger
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6109566959406547462, guid: e19c09a0d0a47d341b48795c4e20ab05, type: 3}

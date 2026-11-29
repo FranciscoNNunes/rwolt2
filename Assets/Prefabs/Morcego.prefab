@@ -130,13 +130,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   player: {fileID: 0}
   persegueJogador: 1
+  inimigoVoador: 1
   velocidadeDoInimigo: 3
-  distanciaDaVisao: 10
+  distanciaDaVisao: 8
+  distanciaDeAtaque: 1.5
+  distanciaVerticalAtaque: 2
   vidaMaximaDoInimigo: 2
   vidaAtualDoInimigo: 0
   danoParaDar: 1
   chanceParaDropar: 0
   itemParaDropar: {fileID: 3975691518137690750, guid: bc6184c73f3385148a08e43d6833dc9c, type: 3}
+  eMago: 0
+  cooldownAtaque: 1.5
 --- !u!50 &6453819145507702522
 Rigidbody2D:
   serializedVersion: 5
@@ -198,7 +203,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.0286026, y: 0.049006462}
+  m_Offset: {x: 0.0286026, y: 0.04900658}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -208,7 +213,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.0945282, y: 1.3861265}
+  m_Size: {x: 1.4, y: 0.9}
   m_EdgeRadius: 0
 --- !u!1 &1814704083179889978
 GameObject:

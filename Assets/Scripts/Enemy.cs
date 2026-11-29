@@ -11,6 +11,7 @@ public class Enemy : MonoBehaviour
     public float velocidadeDoInimigo = 3f;
     public float distanciaDaVisao = 5f;
     public float distanciaDeAtaque = 1.5f;
+    public float distanciaVerticalAtaque = 2f;
 
     public float vidaMaximaDoInimigo;
 
@@ -53,10 +54,13 @@ public class Enemy : MonoBehaviour
             DefinirAnimacaoAndar(false);
             return;
         }
+
             float distanciaX = Mathf.Abs(player.transform.position.x - transform.position.x);
-            
+            float distanciaY = Mathf.Abs(player.transform.position.y - transform.position.y);
+
             VisitarPlayer();
-            if(distanciaX <= distanciaDeAtaque)
+
+            if(distanciaX <= distanciaDeAtaque && distanciaY <= distanciaVerticalAtaque)
             {
                DefinirAnimacaoAndar(false);
                TentarAtacar();
@@ -70,6 +74,7 @@ public class Enemy : MonoBehaviour
                 DefinirAnimacaoAndar(false);
             }
     }
+
     private void SeguirJogadorHorizontal()
     {
         DefinirAnimacaoAndar(true);
@@ -87,13 +92,18 @@ public class Enemy : MonoBehaviour
     {
         if(spriteRenderer != null && player != null)
         {
-            if(player.transform.position.x > transform.position.x)
-            {
+            float diferencaX = player.transform.position.x - transform.position.x;
+
+            if(Mathf.Abs(diferencaX) > 0.3f)
+            {   
+                if(diferencaX > 0)
+                {
                 spriteRenderer.flipX = false;
-            }
-            else if (player.transform.position.x < transform.position.x)
-            {
-                spriteRenderer.flipX = true; 
+                }   
+                else
+                {
+                spriteRenderer.flipX = true;
+                }
             }
         }
     }
@@ -150,13 +160,20 @@ public class Enemy : MonoBehaviour
 
         if(vidaAtualDoInimigo <= 0)
         {
-            if(eMago && anim != null && TemParametro("Death"))
+            if(anim != null && TemParametro("Death"))
             {
                 anim.SetTrigger("Death");
             }
             enabled = false;
             Collider2D col = GetComponent<Collider2D>();
             if(col != null) col.enabled = false;
+
+            Rigidbody2D rb = GetComponent<Rigidbody2D>();
+            if(rb != null)
+            {
+                rb.linearVelocity = Vector2.zero;
+                rb.simulated = false;
+            }
 
             int numeroAleatorio = Random.Range(0, 100);
 
@@ -165,7 +182,7 @@ public class Enemy : MonoBehaviour
                 Instantiate(itemParaDropar,transform.position,Quaternion.identity);
 
             }
-            Destroy(this.gameObject, 0.5f);
+            Destroy(this.gameObject, 0.6f);
         }
         else
         {

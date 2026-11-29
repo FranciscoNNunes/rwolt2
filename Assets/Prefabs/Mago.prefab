@@ -220,7 +220,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -249,15 +249,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   player: {fileID: 0}
-  persegueJogador: 0
-  inimigoVoador: 1
+  persegueJogador: 1
+  inimigoVoador: 0
   velocidadeDoInimigo: 3
-  distanciaDaVisao: 5
+  distanciaDaVisao: 4
+  distanciaDeAtaque: 3
+  distanciaVerticalAtaque: 2
   vidaMaximaDoInimigo: 6
   vidaAtualDoInimigo: 0
   danoParaDar: 2
-  chanceParaDropar: 50
+  chanceParaDropar: 75
   itemParaDropar: {fileID: 3975691518137690750, guid: bc6184c73f3385148a08e43d6833dc9c, type: 3}
+  eMago: 1
+  cooldownAtaque: 3
 --- !u!95 &1106625903059263695
 Animator:
   serializedVersion: 7
