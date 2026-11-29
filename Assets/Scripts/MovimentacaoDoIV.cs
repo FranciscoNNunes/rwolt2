@@ -10,9 +10,20 @@ public class MovimentacaoDoIV : MonoBehaviour
     [SerializeField] private float amplitudeOscilacao = 0.5f;
     [SerializeField] private float frequenciaOscilacao = 5; 
 
+    private Enemy enemyScript;
+
     void Start()
     {
         pontoAtual = 0;
+        enemyScript = GetComponentInParent<Enemy>();
+        if(enemyScript == null)
+        {
+            enemyScript = GetComponentInChildren<Enemy>();
+        }
+        if(enemyScript == null)
+        {
+            enemyScript = GetComponent<Enemy>();
+        }
         if(pontosDoCaminho.Length > 0)
         {
         transform.position = pontosDoCaminho[pontoAtual].position;
@@ -20,6 +31,11 @@ public class MovimentacaoDoIV : MonoBehaviour
     }
     void Update()
     {
+        if(enemyScript != null && !enemyScript.enabled)
+        {
+            return;
+        }
+
         if(pontosDoCaminho.Length == 0) return;
         flipHorizontal();
         MovimentarInimigo();
@@ -30,8 +46,6 @@ public class MovimentacaoDoIV : MonoBehaviour
 
         Vector2 novaPosicao = Vector2.MoveTowards(transform.position, alvo.position, velocidadeDeMovimento * Time.deltaTime);
 
-        float oscilacaoY = Mathf.Sin(Time.time * frequenciaOscilacao) * amplitudeOscilacao * Time.deltaTime;
-        
         transform.position = novaPosicao;
         if(Vector2.Distance(transform.position, alvo.position) < 0.1f )
         {

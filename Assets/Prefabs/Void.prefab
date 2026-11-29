@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8126104384408423757}
   - component: {fileID: 3454328385068206139}
   - component: {fileID: 5088941063675944919}
+  - component: {fileID: 4652195088374029347}
   m_Layer: 0
   m_Name: Void
   m_TagString: Untagged
@@ -137,3 +138,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &4652195088374029347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4866861385847249956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df98eba4ee90acf4fa78d8ff13d9de14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'

@@ -57,6 +57,6 @@ public class Uicontroller : MonoBehaviour
     public void MainMenu() 
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Menu");
+        SceneManager.LoadScene("MenuLevel");
     }
 }

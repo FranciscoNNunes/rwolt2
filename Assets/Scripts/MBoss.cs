@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using UnityEngine.SceneManagement;
 public class MBoss : MonoBehaviour
 {
     public float speed = 3f;
@@ -26,6 +26,7 @@ public class MBoss : MonoBehaviour
     public bulletMBoss atiradorFaseUm;
     public bossChargeAttack atiradorFaseDois;
     public bossUltimateAttack ataqueSupremo; 
+
     void Start()
     {
         centerPoint = new Vector2(transform.position.x, transform.position.y);

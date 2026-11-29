@@ -64,11 +64,4 @@ public class bulletBoss : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    private void OnColliderEnter2D(Collider2D collision)
-    {
-        if (collision.gameObject.CompareTag("Ground"))
-        {
-        Destroy(gameObject);
-        }
-    }
 }

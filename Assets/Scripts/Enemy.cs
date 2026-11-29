@@ -160,10 +160,6 @@ public class Enemy : MonoBehaviour
 
         if(vidaAtualDoInimigo <= 0)
         {
-            if(anim != null && TemParametro("Death"))
-            {
-                anim.SetTrigger("Death");
-            }
             enabled = false;
             Collider2D col = GetComponent<Collider2D>();
             if(col != null) col.enabled = false;
@@ -175,6 +171,17 @@ public class Enemy : MonoBehaviour
                 rb.simulated = false;
             }
 
+            if(anim != null && TemParametro("Death"))
+            {
+                anim.SetTrigger("Death");
+
+                Invoke("DestruirInimigo", 0.6f);
+            }
+            else
+            {
+                DestruirInimigo();
+            }
+
             int numeroAleatorio = Random.Range(0, 100);
 
             if(numeroAleatorio <= chanceParaDropar && itemParaDropar != null)
@@ -182,7 +189,6 @@ public class Enemy : MonoBehaviour
                 Instantiate(itemParaDropar,transform.position,Quaternion.identity);
 
             }
-            Destroy(this.gameObject, 0.6f);
         }
         else
         {
@@ -191,5 +197,9 @@ public class Enemy : MonoBehaviour
                 anim.SetTrigger("Hit");
             }
         }
+    }
+    public void DestruirInimigo()
+    {
+        Destroy(gameObject);
     }
 }
